@@ -31,13 +31,19 @@ class DistributedSystemSimulator:
         for i in range(self.n_edge_devices):
             device_type = "стационарный" if i % 2 == 0 else "мобильный"
             # Мобильные устройства имеют немного другие характеристики
-            if device_type == "мобильный":
-                processing_range = (8, 20)  # Немного выше задержка
-                network_range = (8, 20)      # Менее стабильное соединение
-            else:
-                processing_range = (5, 15)  # Стабильная задержка
-                network_range = (5, 15)      # Стабильное соединение
+            #if device_type == "мобильный":
+            #    processing_range = (8, 20)  # Немного выше задержка
+            #    network_range = (8, 20)      # Менее стабильное соединение
+            #else:
+            #    processing_range = (5, 15)  # Стабильная задержка
+            #    network_range = (5, 15)      # Стабильное соединение
                 
+            if device_type == "мобильный":
+                processing_range = (25, 70) # Немного выше задержка
+                network_range = (8, 20) # Менее стабильное соединение
+            else:
+                processing_range = (20, 60) # Стабильная задержка
+                network_range = (5, 15) # Стабильное соединение
             devices.append({
                 'id': f"Edge_{i}",
                 'type': device_type,
@@ -56,7 +62,7 @@ class DistributedSystemSimulator:
             nodes.append({
                 'id': f"Fog_{i}",
                 'processing_delay_range': (int(30 * capacity_factor), int(80 * capacity_factor)),
-                'queue_capacity': 400,
+                'queue_capacity': 50,
                 'current_queue': 0,
                 'assigned_cloud': random.randint(0, self.n_cloud_servers-1),
                 'processed_tasks': 0
